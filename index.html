@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>(주)비엠티 탑승인원 보고</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#F7941D">
+<style>
+  :root { --y:#F7941D; --k:#3B413F; --g:#666; --line:#ddd; --red:#c62828; --blue:#1565c0; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif; color:var(--k); background:#f6f6f6; font-size:20px; }
+  header { background:#fff; border-bottom:4px solid var(--y); padding:10px 16px; position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:12px; }
+  header img { height:48px; width:auto; }
+  header .logo { font-weight:700; font-size:15px; color:var(--g); }
+  header h1 { margin:0; font-size:23px; }
+  header .who { font-size:17px; margin-top:2px; color:var(--y); font-weight:700; }
+  main { padding:14px 14px 120px; max-width:560px; margin:0 auto; }
+  .card { background:#fff; border-radius:14px; padding:14px; margin-bottom:12px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .label { font-size:16px; color:var(--g); margin-bottom:8px; font-weight:600; }
+  .seg { display:flex; gap:10px; }
+  .seg button { flex:1; font-size:24px; font-weight:700; padding:14px 0; border-radius:12px; border:2px solid var(--line); background:#fff; color:var(--k); }
+  .seg button.on { background:var(--k); color:#fff; border-color:var(--k); }
+  select { width:100%; font-size:22px; padding:12px; border-radius:12px; border:2px solid var(--line); background:#fff; color:var(--k); }
+  table { width:100%; border-collapse:collapse; }
+  td { padding:8px 4px; border-bottom:1px solid #eee; vertical-align:middle; }
+  td.no { width:34px; color:var(--g); font-size:17px; text-align:center; }
+  td.nm { font-size:21px; line-height:1.25; }
+  td.nm small { display:block; color:var(--g); font-size:15px; }
+  td.in { width:96px; text-align:right; }
+  td.in input { width:88px; font-size:28px; font-weight:700; text-align:center; padding:8px 4px; border:2px solid #bbb; border-radius:10px; }
+  td.in input:focus { border-color:var(--y); outline:none; background:#fff4e6; }
+  .total { display:flex; justify-content:space-between; font-size:24px; font-weight:800; padding:12px 4px 2px; }
+  .notice { background:#fff3cd; border:1px solid #f0d36b; border-radius:10px; padding:10px 12px; font-size:17px; margin-bottom:10px; }
+  .err { background:#fdecea; border:1px solid #f5b5ae; color:var(--red); border-radius:10px; padding:12px; font-size:18px; white-space:pre-line; }
+  .big { display:block; width:100%; font-size:26px; font-weight:800; padding:18px; border:0; border-radius:14px; background:var(--k); color:#fff; }
+  .big:disabled { opacity:.45; }
+  .ghost { display:block; width:100%; font-size:20px; padding:14px; border:2px solid var(--k); border-radius:14px; background:#fff; color:var(--k); margin-top:10px; }
+  .bottom { position:fixed; left:0; right:0; bottom:0; padding:12px 14px calc(12px + env(safe-area-inset-bottom)); background:rgba(246,246,246,.96); border-top:1px solid var(--line); }
+  .bottom .inner { max-width:560px; margin:0 auto; }
+  .install { background:var(--y); color:#fff; border:0; width:100%; font-size:21px; font-weight:800; padding:14px; border-radius:12px; }
+  .help { font-size:16px; color:var(--g); line-height:1.5; }
+  .center { text-align:center; padding:40px 10px; }
+  .done { font-size:64px; }
+  .muted { color:var(--g); font-size:17px; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; z-index:20; padding:20px; }
+  .modal .box { background:#fff; border-radius:16px; padding:20px; max-width:420px; width:100%; }
+  .modal .box p { font-size:21px; margin:0 0 16px; line-height:1.45; }
+  .row2 { display:flex; gap:10px; }
+  .row2 button { flex:1; font-size:21px; padding:14px; border-radius:12px; border:2px solid var(--k); background:#fff; font-weight:700; }
+  .row2 button.ok { background:var(--k); color:#fff; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="BMT">
+  <div>
+    <div class="logo">(주)비엠티</div>
+    <h1>탑승인원 보고</h1>
+    <div class="who" id="who"></div>
+  </div>
+</header>
+
+<main>
+  <div id="installBox" class="card hidden">
+    <button class="install" id="installBtn">📲 바탕화면에 아이콘 만들기</button>
+    <div class="help" style="margin-top:8px">한 번만 만들어 두면 다음부터 아이콘을 눌러 바로 입력할 수 있습니다.</div>
+  </div>
+  <div id="installHelp" class="card hidden help">
+    <b>바탕화면 아이콘 만들기</b><br>
+    크롬 오른쪽 위 <b>⋮</b> 메뉴 → <b>홈 화면에 추가</b> 또는 <b>앱 설치</b>를 눌러 주세요.
+  </div>
+
+  <div id="msg"></div>
+
+  <section id="form" class="hidden">
+    <div class="card">
+      <div class="label">① 출근 / 퇴근</div>
+      <div class="seg" id="kindSeg">
+        <button data-k="출근">출근</button>
+        <button data-k="퇴근">퇴근</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="label">② 운행 날짜</div>
+      <select id="dateSel"></select>
+    </div>
+    <div class="card">
+      <div class="label">③ 노선</div>
+      <select id="routeSel"></select>
+    </div>
+    <div class="card" id="stopsCard">
+      <div class="label">④ 정류소별 탑승 인원 <span class="muted">(빈칸은 0명)</span></div>
+      <div id="already" class="notice hidden">이미 입력된 날입니다. 숫자를 고친 뒤 보내면 새 숫자로 바뀝니다.</div>
+      <div id="noDate" class="err hidden">운행일지에 이 날짜 칸이 없습니다. 사무실에 문의해 주세요.</div>
+      <table><tbody id="stopsBody"></tbody></table>
+      <div class="total"><span>합계</span><span id="total">0명</span></div>
+    </div>
+  </section>
+
+  <section id="doneBox" class="hidden center">
+    <div class="done">✅</div>
+    <h2 style="margin:8px 0">보고 완료</h2>
+    <div id="doneText" style="font-size:21px;line-height:1.5"></div>
+    <button class="ghost" id="againBtn">다른 노선 · 날짜 보고하기</button>
+  </section>
+</main>
+
+<div class="bottom hidden" id="bottom"><div class="inner">
+  <button class="big" id="sendBtn">보내기</button>
+</div></div>
+
+<div class="modal hidden" id="modal"><div class="box">
+  <p id="modalText"></p>
+  <div class="row2"><button id="modalNo">취소</button><button class="ok" id="modalYes">확인</button></div>
+</div></div>
+
+<script>
+/* ▼▼▼ 여기만 고치면 됩니다: 구글 Apps Script 웹 앱 주소 ▼▼▼ */
+const API_URL = 'https://script.google.com/macros/s/AKfycbzKlqc-_d3Y-QVmP5rOOZSCLWng0UfwKaKybucAchOE5xnWpjuojeTgjv19eB1spjZZEA/exec';
+/* ▲▲▲ */
+
+const $ = id => document.getElementById(id);
+const WD = ['일','월','화','수','목','금','토'];
+const store = {
+  get(k){ try { return localStorage.getItem('bmt_' + k); } catch(e){ return null; } },
+  set(k,v){ try { localStorage.setItem('bmt_' + k, v); } catch(e){} }
+};
+
+/* 카카오톡 안에서 열렸으면 크롬(기본 브라우저)으로 넘김 */
+if (/KAKAOTALK/i.test(navigator.userAgent)) {
+  location.href = 'kakaotalk://web/openExternal?url=' + encodeURIComponent(location.href);
+}
+
+/* 서비스 워커 (아이콘 설치에 필요) */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+/* 바탕화면 아이콘 설치 */
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+let deferredPrompt = null;
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault(); deferredPrompt = e;
+  if (!standalone) { $('installBox').classList.remove('hidden'); $('installHelp').classList.add('hidden'); }
+});
+$('installBtn').onclick = async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  $('installBox').classList.add('hidden');
+};
+window.addEventListener('appinstalled', () => $('installBox').classList.add('hidden'));
+if (!standalone) setTimeout(() => { if (!deferredPrompt) $('installHelp').classList.remove('hidden'); }, 4000);
+
+/* 개인코드: 링크의 ?c= 값을 폰에 기억 */
+const qs = new URLSearchParams(location.search);
+if (qs.get('c')) store.set('code', qs.get('c'));
+const code = store.get('code');
+
+/* 상태 */
+let today = '', kind = store.get('kind') || '출근', date = '', routes = [], cur = null;
+
+async function api(action, data) {
+  const res = await fetch(API_URL, { method:'POST', body: JSON.stringify(Object.assign({ action, code }, data || {})) });
+  if (!res.ok) throw new Error('서버 응답 오류 (' + res.status + ')');
+  return res.json();
+}
+
+function showMsg(html, isErr) {
+  $('msg').innerHTML = html ? '<div class="' + (isErr ? 'err' : 'card') + '">' + html + '</div>' : '';
+}
+
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+
+/* 최근 평일 7일 (오늘 포함, 미래 제외) */
+function recentWeekdays(todayStr) {
+  const [y,m,d] = todayStr.split('-').map(Number);
+  const out = []; let t = new Date(Date.UTC(y, m-1, d));
+  while (out.length < 7) {
+    const w = t.getUTCDay();
+    if (w >= 1 && w <= 5) {
+      const s = t.toISOString().slice(0,10);
+      out.push({ s, label: (t.getUTCMonth()+1) + '월 ' + t.getUTCDate() + '일 (' + WD[w] + ')' + (s === todayStr ? '  · 오늘' : '') });
+    }
+    t = new Date(t.getTime() - 86400000);
+  }
+  return out;
+}
+
+async function start() {
+  if (!code) {
+    showMsg('카카오톡으로 받은 <b>개인 링크</b>를 눌러서 열어 주세요.', true); return;
+  }
+  if (API_URL.indexOf('https://') !== 0) { showMsg('설정이 끝나지 않았습니다. (서버 주소 없음)\n사무실에 문의해 주세요.', true); return; }
+  showMsg('불러오는 중…');
+  try {
+    const r = await api('me');
+    if (!r.ok) { showMsg(esc(r.msg), true); return; }
+    today = r.today;
+    $('who').textContent = r.name + ' 님';
+  } catch (e) {
+    showMsg('인터넷 연결을 확인한 뒤 다시 열어 주세요.\n(' + esc(e.message) + ')', true); return;
+  }
+  const days = recentWeekdays(today);
+  $('dateSel').innerHTML = days.map(d => '<option value="' + d.s + '">' + d.label + '</option>').join('');
+  date = days[0].s;
+  setKindButtons();
+  $('form').classList.remove('hidden');
+  showMsg('');
+  await loadRoutes();
+}
+
+function setKindButtons() {
+  document.querySelectorAll('#kindSeg button').forEach(b => b.classList.toggle('on', b.dataset.k === kind));
+}
+
+document.querySelectorAll('#kindSeg button').forEach(b => b.onclick = async () => {
+  if (kind === b.dataset.k) return;
+  kind = b.dataset.k; store.set('kind', kind); setKindButtons(); await loadRoutes();
+});
+$('dateSel').onchange = async () => { date = $('dateSel').value; await loadRoutes(); };
+$('routeSel').onchange = () => { store.set('route_' + kind, $('routeSel').value); renderStops(); };
+
+async function loadRoutes() {
+  $('stopsCard').classList.add('hidden'); $('bottom').classList.add('hidden');
+  $('routeSel').innerHTML = '<option>불러오는 중…</option>';
+  try {
+    const r = await api('routes', { kind, date });
+    if (!r.ok) { showMsg(esc(r.msg), true); return; }
+    showMsg('');
+    routes = r.routes;
+    if (!routes.length) { showMsg('이 운행일지에 노선이 없습니다. 사무실에 문의해 주세요.', true); return; }
+    const last = store.get('route_' + kind);
+    $('routeSel').innerHTML = routes.map((x,i) => '<option value="' + esc(x.title) + '">' + esc(x.title) + (x.hasData ? '  ✔입력됨' : '') + '</option>').join('');
+    if (last && routes.some(x => x.title === last)) $('routeSel').value = last;
+    renderStops();
+  } catch (e) {
+    showMsg('불러오지 못했습니다. 인터넷 연결을 확인해 주세요.\n(' + esc(e.message) + ')', true);
+  }
+}
+
+function renderStops() {
+  cur = routes.find(x => x.title === $('routeSel').value) || routes[0];
+  $('already').classList.toggle('hidden', !cur.hasData);
+  $('noDate').classList.toggle('hidden', cur.dateOk);
+  $('stopsBody').innerHTML = cur.stops.map((s,i) =>
+    '<tr><td class="no">' + (i+1) + '</td><td class="nm">' + esc(s.name) + (s.time ? '<small>' + esc(s.time) + '</small>' : '') +
+    '</td><td class="in"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" enterkeyhint="' + (i === cur.stops.length-1 ? 'done' : 'next') + '" data-i="' + i + '" value="' + (cur.values && cur.values[i] !== '' ? esc(cur.values[i]) : '') + '"' + (cur.dateOk ? '' : ' disabled') + '></td></tr>'
+  ).join('');
+  const inputs = [...document.querySelectorAll('#stopsBody input')];
+  inputs.forEach((el, i) => {
+    el.oninput = () => { el.value = el.value.replace(/[^0-9]/g, ''); calcTotal(); };
+    el.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); inputs[i+1] ? inputs[i+1].focus() : el.blur(); } };
+    el.onfocus = () => setTimeout(() => el.select(), 0);
+  });
+  calcTotal();
+  $('stopsCard').classList.remove('hidden');
+  $('bottom').classList.toggle('hidden', !cur.dateOk);
+  $('sendBtn').textContent = cur.hasData ? '고쳐서 보내기' : '보내기';
+}
+
+function counts() { return [...document.querySelectorAll('#stopsBody input')].map(el => el.value === '' ? 0 : parseInt(el.value, 10)); }
+function calcTotal() { $('total').textContent = counts().reduce((a,c) => a + c, 0) + '명'; }
+
+function ask(text) {
+  return new Promise(res => {
+    $('modalText').textContent = text; $('modal').classList.remove('hidden');
+    $('modalYes').onclick = () => { $('modal').classList.add('hidden'); res(true); };
+    $('modalNo').onclick = () => { $('modal').classList.add('hidden'); res(false); };
+  });
+}
+
+$('sendBtn').onclick = async () => {
+  if (!cur) return;
+  const c = counts();
+  const total = c.reduce((a,x) => a + x, 0);
+  const dLabel = $('dateSel').selectedOptions[0].textContent.replace('· 오늘','').trim();
+  const q = (cur.hasData ? '이미 입력된 날입니다. 새 숫자로 고칠까요?\n\n' : '') +
+            dLabel + '\n' + kind + ' · ' + cur.title + '\n합계 ' + total + '명';
+  if (!(await ask(q))) return;
+  $('sendBtn').disabled = true; $('sendBtn').textContent = '보내는 중…';
+  try {
+    const r = await api('submit', { kind, date, title: cur.title, stops: cur.stops.map(s => s.name), counts: c });
+    if (!r.ok) { showMsg(esc(r.msg), true); window.scrollTo(0,0); return; }
+    $('form').classList.add('hidden'); $('bottom').classList.add('hidden'); showMsg('');
+    $('doneText').innerHTML = esc(dLabel) + '<br>' + esc(kind) + ' · ' + esc(cur.title) + '<br><b>합계 ' + r.total + '명</b>' + (r.updated ? '<br><span class="muted">(수정됨)</span>' : '');
+    $('doneBox').classList.remove('hidden');
+    window.scrollTo(0,0);
+  } catch (e) {
+    showMsg('보내지 못했습니다. 인터넷 연결을 확인한 뒤 다시 눌러 주세요.\n(' + esc(e.message) + ')', true);
+  } finally {
+    $('sendBtn').disabled = false; $('sendBtn').textContent = cur && cur.hasData ? '고쳐서 보내기' : '보내기';
+  }
+};
+
+$('againBtn').onclick = async () => {
+  $('doneBox').classList.add('hidden'); $('form').classList.remove('hidden');
+  await loadRoutes();
+};
+
+start();
+</script>
+</body>
+</html>
