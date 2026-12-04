@@ -160,6 +160,10 @@ const qs = new URLSearchParams(location.search);
 if (qs.get('c')) store.set('code', qs.get('c'));
 const code = store.get('code');
 
+/* 미입력 알림 문자의 링크로 열면 구분·날짜·노선을 미리 선택 (k, d, n) */
+let preset = { k: qs.get('k'), d: qs.get('d'), n: qs.get('n') };
+if (preset.k === '출근' || preset.k === '퇴근') store.set('kind', preset.k);
+
 /* 상태 */
 let today = '', kind = store.get('kind') || '출근', date = '', routes = [], cur = null;
 
@@ -207,6 +211,7 @@ async function start() {
   const days = recentWeekdays(today);
   $('dateSel').innerHTML = days.map(d => '<option value="' + d.s + '">' + d.label + '</option>').join('');
   date = days[0].s;
+  if (preset.d && days.some(d => d.s === preset.d)) { date = preset.d; $('dateSel').value = date; }
   setKindButtons();
   $('form').classList.remove('hidden');
   showMsg('');
@@ -236,6 +241,8 @@ async function loadRoutes() {
     const last = store.get('route_' + kind);
     $('routeSel').innerHTML = routes.map((x,i) => '<option value="' + esc(x.title) + '">' + esc(x.title) + (x.hasData ? '  ✔입력됨' : '') + '</option>').join('');
     if (last && routes.some(x => x.title === last)) $('routeSel').value = last;
+    if (preset.n !== null && routes[+preset.n]) $('routeSel').value = routes[+preset.n].title;
+    preset = { k: null, d: null, n: null };                 // 처음 한 번만 적용
     renderStops();
   } catch (e) {
     showMsg('불러오지 못했습니다. 인터넷 연결을 확인해 주세요.\n(' + esc(e.message) + ')', true);
