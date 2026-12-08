@@ -7,66 +7,80 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="theme-color" content="#F7941D">
+<meta name="theme-color" content="#F4F4F1">
 <style>
-  :root { --y:#F7941D; --k:#3B413F; --g:#666; --line:#ddd; --red:#c62828; --blue:#1565c0; }
+  :root { --bg:#F4F4F1; --k:#2B302F; --g:#6B706E; --line:#EEEEEA; --o:#F7941D; --red:#c62828; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:-apple-system,"Malgun Gothic","Apple SD Gothic Neo",sans-serif; color:var(--k); background:#f6f6f6; font-size:20px; }
-  header { background:#fff; border-bottom:4px solid var(--y); padding:10px 16px; position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:12px; }
-  header img { height:76px; width:auto; }
-  header .logo { font-weight:700; font-size:15px; color:var(--g); }
-  header h1 { margin:0; font-size:23px; }
-  header .who { font-size:17px; margin-top:2px; color:var(--y); font-weight:700; }
-  main { padding:14px 14px 120px; max-width:560px; margin:0 auto; }
-  .card { background:#fff; border-radius:14px; padding:14px; margin-bottom:12px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
-  .label { font-size:16px; color:var(--g); margin-bottom:8px; font-weight:600; }
-  .seg { display:flex; gap:10px; }
-  .seg button { flex:1; font-size:24px; font-weight:700; padding:14px 0; border-radius:12px; border:2px solid var(--line); background:#fff; color:var(--k); }
-  .seg button.on { background:var(--k); color:#fff; border-color:var(--k); }
-  select { width:100%; font-size:22px; padding:12px; border-radius:12px; border:2px solid var(--line); background:#fff; color:var(--k); }
-  table { width:100%; border-collapse:collapse; }
-  td { padding:8px 4px; border-bottom:1px solid #eee; vertical-align:middle; }
-  td.no { width:34px; color:var(--g); font-size:17px; text-align:center; }
-  td.nm { font-size:21px; line-height:1.25; }
-  td.nm small { display:block; color:var(--g); font-size:15px; }
-  td.in { width:96px; text-align:right; }
-  td.in input { width:88px; font-size:28px; font-weight:700; text-align:center; padding:8px 4px; border:2px solid #bbb; border-radius:10px; }
-  td.in input:focus { border-color:var(--y); outline:none; background:#fff4e6; }
-  .total { display:flex; justify-content:space-between; font-size:24px; font-weight:800; padding:12px 4px 2px; }
-  .notice { background:#fff3cd; border:1px solid #f0d36b; border-radius:10px; padding:10px 12px; font-size:17px; margin-bottom:10px; }
-  .err { background:#fdecea; border:1px solid #f5b5ae; color:var(--red); border-radius:10px; padding:12px; font-size:18px; white-space:pre-line; }
-  .big { display:block; width:100%; font-size:26px; font-weight:800; padding:18px; border:0; border-radius:14px; background:var(--k); color:#fff; }
-  .big:disabled { opacity:.45; }
-  .ghost { display:block; width:100%; font-size:20px; padding:14px; border:2px solid var(--k); border-radius:14px; background:#fff; color:var(--k); margin-top:10px; }
-  .bottom { position:fixed; left:0; right:0; bottom:0; padding:12px 14px calc(12px + env(safe-area-inset-bottom)); background:rgba(246,246,246,.96); border-top:1px solid var(--line); }
+  body { margin:0; background:var(--bg); color:var(--k); font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif; }
+  header { padding:20px 20px 16px; display:flex; align-items:center; gap:12px; max-width:560px; margin:0 auto; }
+  header img { width:44px; height:44px; }
+  header .t { flex:1; }
+  header .co { font-size:13px; color:var(--g); font-weight:500; }
+  header h1 { margin:0; font-size:22px; font-weight:900; letter-spacing:-0.5px; }
+  .who { background:#fff; border-radius:999px; padding:8px 14px; font-size:15px; font-weight:700; box-shadow:0 1px 2px rgba(0,0,0,.06); }
+  .who:empty { display:none; }
+  main { padding:0 16px 170px; max-width:560px; margin:0 auto; display:flex; flex-direction:column; gap:12px; }
+  .card { background:#fff; border-radius:18px; padding:14px 16px; box-shadow:0 1px 2px rgba(0,0,0,.05); }
+  .seg { background:#E6E6E2; border-radius:16px; padding:5px; display:flex; gap:4px; }
+  .seg button { flex:1; height:52px; border:0; border-radius:12px; background:transparent; font:inherit; font-size:20px; font-weight:500; color:#5E6361; }
+  .seg button.on { background:#fff; color:var(--k); font-weight:700; box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .pick { padding:6px 16px; }
+  .pick label { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:56px; }
+  .pick label + label { border-top:1px solid var(--line); }
+  .pick span { font-size:15px; color:var(--g); flex-shrink:0; }
+  .pick select { flex:1; min-width:0; border:0; background:transparent; font:inherit; font-size:19px; font-weight:700; color:var(--k); text-align:right; text-align-last:right; padding:8px 0; appearance:none; -webkit-appearance:none; }
+  .pick label::after { content:"›"; font-size:20px; font-weight:700; color:var(--k); margin-left:-6px; }
+  .stopsHead { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px; }
+  .stopsHead b { font-size:16px; }
+  .stopsHead small { font-size:13px; color:var(--g); }
+  .row { display:flex; align-items:center; gap:12px; min-height:62px; border-top:1px solid #F0F0EC; }
+  .no { width:26px; height:26px; border-radius:50%; background:var(--bg); color:var(--g); font-size:13px; font-weight:700; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .nm { flex:1; min-width:0; font-size:18px; font-weight:500; line-height:1.3; padding:8px 0; }
+  .row input { width:72px; height:48px; border:2px solid #E3E3DE; border-radius:12px; background:#FAFAF8; text-align:center; font:inherit; font-size:24px; font-weight:700; color:var(--k); flex-shrink:0; }
+  .row input::placeholder { color:#B5B8B6; }
+  .row input:focus { outline:none; border-color:var(--o); background:#FFF6EC; }
+  .row input:disabled { opacity:.5; }
+  .notice { background:#FFF3E3; border-radius:10px; padding:10px 12px; font-size:15px; margin:4px 0 8px; color:#7A4A00; }
+  .err { background:#fdecea; color:var(--red); border-radius:14px; padding:14px; font-size:17px; white-space:pre-line; }
+  .info { background:#fff; border-radius:14px; padding:14px; font-size:17px; color:var(--g); }
+  .bottom { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid #E6E6E2; padding:14px 20px calc(18px + env(safe-area-inset-bottom)); }
   .bottom .inner { max-width:560px; margin:0 auto; }
-  .install { background:var(--y); color:#fff; border:0; width:100%; font-size:21px; font-weight:800; padding:14px; border-radius:12px; }
-  .help { font-size:16px; color:var(--g); line-height:1.5; }
-  .center { text-align:center; padding:40px 10px; }
-  .done { font-size:64px; }
-  .muted { color:var(--g); font-size:17px; }
+  .sum { display:flex; justify-content:space-between; align-items:baseline; margin-bottom:10px; gap:12px; }
+  .sum span { font-size:16px; color:var(--g); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sum b { font-size:28px; font-weight:900; white-space:nowrap; }
+  .sum b small { font-size:17px; font-weight:700; }
+  .big { display:block; width:100%; height:60px; border:0; border-radius:16px; background:var(--k); color:#fff; font:inherit; font-size:21px; font-weight:700; }
+  .big:disabled { opacity:.45; }
+  .ghost { display:block; width:100%; height:56px; border:2px solid var(--k); border-radius:16px; background:#fff; color:var(--k); font:inherit; font-size:19px; font-weight:700; margin-top:18px; }
+  .install { width:100%; height:54px; border:0; border-radius:14px; background:var(--k); color:#fff; font:inherit; font-size:19px; font-weight:700; }
+  .help { font-size:15px; color:var(--g); line-height:1.5; }
+  .done { text-align:center; padding:48px 20px; }
+  .done .ok { width:72px; height:72px; border-radius:50%; background:var(--o); color:#fff; font-size:40px; font-weight:900; display:flex; align-items:center; justify-content:center; margin:0 auto 14px; }
+  .done h2 { margin:0 0 10px; font-size:24px; }
+  .done p { font-size:19px; line-height:1.6; margin:0; }
   .modal { position:fixed; inset:0; background:rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; z-index:20; padding:20px; }
-  .modal .box { background:#fff; border-radius:16px; padding:20px; max-width:420px; width:100%; }
-  .modal .box p { font-size:21px; margin:0 0 16px; line-height:1.45; }
+  .modal .box { background:#fff; border-radius:20px; padding:22px; max-width:420px; width:100%; }
+  .modal p { font-size:20px; margin:0 0 18px; line-height:1.5; white-space:pre-line; }
   .row2 { display:flex; gap:10px; }
-  .row2 button { flex:1; font-size:21px; padding:14px; border-radius:12px; border:2px solid var(--k); background:#fff; font-weight:700; }
+  .row2 button { flex:1; height:54px; border-radius:14px; border:0; background:#ECECE8; font:inherit; font-size:19px; font-weight:700; color:var(--k); }
   .row2 button.ok { background:var(--k); color:#fff; }
+  #msg:empty { display:none; }
   .hidden { display:none !important; }
 </style>
 </head>
 <body>
 <header>
-  <img src="logo.png" alt="BMT">
-  <div>
-    <div class="logo">(주)비엠티</div>
+  <img src="icon-192.png" alt="BMT">
+  <div class="t">
+    <div class="co">(주)비엠티</div>
     <h1>탑승인원 보고</h1>
-    <div class="who" id="who"></div>
   </div>
+  <div class="who" id="who"></div>
 </header>
 
 <main>
   <div id="installBox" class="card hidden">
-    <button class="install" id="installBtn">📲 바탕화면에 아이콘 만들기</button>
+    <button class="install" id="installBtn">바탕화면에 아이콘 만들기</button>
     <div class="help" style="margin-top:8px">한 번만 만들어 두면 다음부터 아이콘을 눌러 바로 입력할 수 있습니다.</div>
   </div>
   <div id="installHelp" class="card hidden help">
@@ -76,40 +90,33 @@
 
   <div id="msg"></div>
 
-  <section id="form" class="hidden">
-    <div class="card">
-      <div class="label">① 출근 / 퇴근</div>
-      <div class="seg" id="kindSeg">
-        <button data-k="출근">출근</button>
-        <button data-k="퇴근">퇴근</button>
-      </div>
+  <section id="form" class="hidden" style="display:flex;flex-direction:column;gap:12px">
+    <div class="seg" id="kindSeg">
+      <button data-k="출근">출근</button>
+      <button data-k="퇴근">퇴근</button>
     </div>
-    <div class="card">
-      <div class="label">② 운행 날짜</div>
-      <select id="dateSel"></select>
-    </div>
-    <div class="card">
-      <div class="label">③ 노선</div>
-      <select id="routeSel"></select>
+    <div class="card pick">
+      <label><span>운행 날짜</span><select id="dateSel"></select></label>
+      <label><span>노선</span><select id="routeSel"></select></label>
     </div>
     <div class="card" id="stopsCard">
-      <div class="label">④ 정류소별 탑승 인원 <span class="muted">(빈칸은 0명)</span></div>
+      <div class="stopsHead"><b>정류소별 탑승 인원</b><small>빈칸은 0명</small></div>
       <div id="already" class="notice hidden">이미 입력된 날입니다. 숫자를 고친 뒤 보내면 새 숫자로 바뀝니다.</div>
       <div id="noDate" class="err hidden">운행일지에 이 날짜 칸이 없습니다. 사무실에 문의해 주세요.</div>
-      <table><tbody id="stopsBody"></tbody></table>
-      <div class="total"><span>합계</span><span id="total">0명</span></div>
+      <div id="stopsBody"></div>
     </div>
   </section>
 
-  <section id="doneBox" class="hidden center">
-    <div class="done">✅</div>
-    <h2 style="margin:8px 0">보고 완료</h2>
-    <div id="doneText" style="font-size:21px;line-height:1.5"></div>
+  <section id="doneBox" class="hidden done">
+    <div class="ok">✓</div>
+    <h2>보고 완료</h2>
+    <p id="doneText"></p>
     <button class="ghost" id="againBtn">다른 노선 · 날짜 보고하기</button>
   </section>
 </main>
 
 <div class="bottom hidden" id="bottom"><div class="inner">
+  <div class="sum"><span id="totalLabel">합계</span><b id="total">0<small>명</small></b></div>
   <button class="big" id="sendBtn">보내기</button>
 </div></div>
 
@@ -174,7 +181,7 @@ async function api(action, data) {
 }
 
 function showMsg(html, isErr) {
-  $('msg').innerHTML = html ? '<div class="' + (isErr ? 'err' : 'card') + '">' + html + '</div>' : '';
+  $('msg').innerHTML = html ? '<div class="' + (isErr ? 'err' : 'info') + '">' + html + '</div>' : '';
 }
 
 function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
@@ -187,7 +194,7 @@ function recentWeekdays(todayStr) {
     const w = t.getUTCDay();
     if (w >= 1 && w <= 5) {
       const s = t.toISOString().slice(0,10);
-      out.push({ s, label: (t.getUTCMonth()+1) + '월 ' + t.getUTCDate() + '일 (' + WD[w] + ')' + (s === todayStr ? '  · 오늘' : '') });
+      out.push({ s, label: (t.getUTCMonth()+1) + '월 ' + t.getUTCDate() + '일 (' + WD[w] + ')' });
     }
     t = new Date(t.getTime() - 86400000);
   }
@@ -254,9 +261,10 @@ function renderStops() {
   $('already').classList.toggle('hidden', !cur.hasData);
   $('noDate').classList.toggle('hidden', cur.dateOk);
   $('stopsBody').innerHTML = cur.stops.map((s,i) =>
-    '<tr><td class="no">' + (i+1) + '</td><td class="nm">' + esc(s.name) + (s.time ? '<small>' + esc(s.time) + '</small>' : '') +
-    '</td><td class="in"><input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" enterkeyhint="' + (i === cur.stops.length-1 ? 'done' : 'next') + '" data-i="' + i + '" value="' + (cur.values && cur.values[i] !== '' ? esc(cur.values[i]) : '') + '"' + (cur.dateOk ? '' : ' disabled') + '></td></tr>'
+    '<label class="row"><span class="no">' + (i+1) + '</span><span class="nm">' + esc(s.name) + '</span>' +
+    '<input type="text" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="0" aria-label="' + esc(s.name) + ' 인원" enterkeyhint="' + (i === cur.stops.length-1 ? 'done' : 'next') + '" data-i="' + i + '" value="' + (cur.values && cur.values[i] !== '' ? esc(cur.values[i]) : '') + '"' + (cur.dateOk ? '' : ' disabled') + '></label>'
   ).join('');
+  $('totalLabel').textContent = cur.title + ' 합계';
   const inputs = [...document.querySelectorAll('#stopsBody input')];
   inputs.forEach((el, i) => {
     el.oninput = () => { el.value = el.value.replace(/[^0-9]/g, ''); calcTotal(); };
@@ -270,7 +278,7 @@ function renderStops() {
 }
 
 function counts() { return [...document.querySelectorAll('#stopsBody input')].map(el => el.value === '' ? 0 : parseInt(el.value, 10)); }
-function calcTotal() { $('total').textContent = counts().reduce((a,c) => a + c, 0) + '명'; }
+function calcTotal() { $('total').innerHTML = counts().reduce((a,c) => a + c, 0) + '<small>명</small>'; }
 
 function ask(text) {
   return new Promise(res => {
@@ -284,7 +292,7 @@ $('sendBtn').onclick = async () => {
   if (!cur) return;
   const c = counts();
   const total = c.reduce((a,x) => a + x, 0);
-  const dLabel = $('dateSel').selectedOptions[0].textContent.replace('· 오늘','').trim();
+  const dLabel = $('dateSel').selectedOptions[0].textContent.trim();
   const q = (cur.hasData ? '이미 입력된 날입니다. 새 숫자로 고칠까요?\n\n' : '') +
             dLabel + '\n' + kind + ' · ' + cur.title + '\n합계 ' + total + '명';
   if (!(await ask(q))) return;
